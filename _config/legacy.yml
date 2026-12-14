@@ -1,7 +1,7 @@
 ---
 Name: redirectslegacy
 ---
-SilverStripe\ORM\DatabaseAdmin:
+SilverStripe\Dev\Command\DbBuild:
   classname_value_remapping:
     RedirectUrl: 'Heyday\SilverStripeRedirects\Source\RedirectUrl'
     'Heyday\SilverStripeRedirects\Code\RedirectUrl': 'Heyday\SilverStripeRedirects\Source\RedirectUrl'
