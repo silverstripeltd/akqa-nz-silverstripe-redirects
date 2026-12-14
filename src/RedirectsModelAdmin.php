@@ -2,6 +2,8 @@
 
 namespace Heyday\SilverStripeRedirects\Source;
 
+use DateTime;
+use DateInterval;
 use SilverStripe\Admin\ModelAdmin;
 use SilverStripe\Forms\DateField;
 use SilverStripe\Forms\Form;
@@ -101,9 +103,9 @@ class RedirectsModelAdmin extends ModelAdmin
             //split  date into day month year variables
             list($day, $month, $year) = sscanf($params['ToDate'], "%d/%d/%d");
             //date functions expect US date format, create new date object
-            $date = new \DateTime("$month/$day/$year");
+            $date = new DateTime("$month/$day/$year");
             //create interval of Plus 1 Day (P1D)
-            $interval = new \DateInterval('P1D');
+            $interval = new DateInterval('P1D');
             //add interval to the date
             $date->add($interval);
             //use the new date value as the GreaterThan exclusion filter

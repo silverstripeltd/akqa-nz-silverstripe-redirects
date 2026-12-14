@@ -2,6 +2,7 @@
 
 namespace Heyday\SilverStripeRedirects\Source\Transformer;
 
+use InvalidArgumentException;
 use Heyday\SilverStripeRedirects\Source\Redirect;
 use Heyday\SilverStripeRedirects\Source\RedirectUrl;
 use Heyday\SilverStripeRedirects\Source\TransformerInterface;
@@ -17,7 +18,7 @@ class RedirectUrlTransformer implements TransformerInterface
         if ($item instanceof RedirectUrl) {
             return new Redirect($item->getFromLink(), $item->getToLink(), $item->getStatusCode());
         } else {
-            throw new \InvalidArgumentException(sprintf(
+            throw new InvalidArgumentException(sprintf(
                 "Instance provided to %s::%s must be an instance of RedirectUrl '%s' given",
                 __CLASS__,
                 __FUNCTION__,
